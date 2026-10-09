@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="sk">
+<head>
+  <meta charset="utf-8">
+  <title>Auto Reconnect</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <img src="../icons/icon32.png" alt="" width="20" height="20">
+    <h1>Auto Reconnect</h1>
+    <label class="switch" title="Zapnúť alebo vypnúť rozšírenie">
+      <input type="checkbox" id="enabled" aria-label="Rozšírenie zapnuté">
+      <span class="track"><span class="thumb"></span></span>
+    </label>
+  </header>
+
+  <section class="status" id="status" data-tone="idle" aria-live="polite">
+    <span class="dot" aria-hidden="true"></span>
+    <div class="status-text">
+      <div class="status-title" id="statusTitle">Načítavam…</div>
+      <div class="status-detail" id="statusDetail"></div>
+    </div>
+  </section>
+
+  <div class="actions">
+    <button id="retryNow" class="primary" hidden>Skúsiť hneď</button>
+    <button id="resume" class="primary" hidden>Pokračovať</button>
+    <button id="pause" hidden>Zastaviť na tejto karte</button>
+  </div>
+
+  <section class="quick">
+    <label for="interval">Opakovať každých</label>
+    <span class="input-unit">
+      <input type="number" id="interval" min="0.25" max="3600" step="0.25" inputmode="decimal">
+      <span>s</span>
+    </span>
+  </section>
+
+  <footer>
+    <button id="openOptions" class="link">Všetky nastavenia</button>
+  </footer>
+
+  <script src="../src/settings.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

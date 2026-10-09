@@ -1,0 +1,13 @@
+# Zabalené rozšírenie a kľúč – kľúč nikdy necommitovať
+*.crx
+*.pem
+*.zip
+
+# Systémové súbory
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editory
+.vscode/
+.idea/

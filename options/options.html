@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="sk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Auto Reconnect – nastavenia</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <main>
+    <header class="page-header">
+      <img src="../icons/icon48.png" alt="" width="40" height="40">
+      <div>
+        <h1>Auto Reconnect</h1>
+        <p class="lead">Keď stránka vráti chybu (napr. 429 Too Many Requests) alebo spojenie zlyhá, rozšírenie ju samo znova načíta.</p>
+      </div>
+      <span class="save-state" id="saveState" role="status" aria-live="polite"></span>
+    </header>
+
+    <form id="form" novalidate>
+      <section class="card">
+        <h2>Opakovanie</h2>
+
+        <label class="check">
+          <input type="checkbox" name="enabled">
+          <span>Rozšírenie je zapnuté</span>
+        </label>
+
+        <div class="grid">
+          <div class="field">
+            <label for="intervalSeconds">Interval opakovania</label>
+            <span class="input-unit"><input type="number" id="intervalSeconds" name="intervalSeconds" min="0.25" max="3600" step="0.25" inputmode="decimal"><span>s</span></span>
+            <p class="hint">Ako dlho čakať pred ďalším pokusom. Najmenej 0,25 s.</p>
+            <p class="error" data-error-for="intervalSeconds"></p>
+          </div>
+
+          <div class="field">
+            <label for="maxAttempts">Maximálny počet pokusov</label>
+            <span class="input-unit"><input type="number" id="maxAttempts" name="maxAttempts" min="0" step="1" inputmode="numeric"></span>
+            <p class="hint">0 = skúšať donekonečna.</p>
+            <p class="error" data-error-for="maxAttempts"></p>
+          </div>
+        </div>
+
+        <label class="check">
+          <input type="checkbox" name="backoff">
+          <span>Postupne predlžovať interval <small>(každý ďalší pokus čaká dlhšie)</small></span>
+        </label>
+
+        <div class="grid indent" data-depends-on="backoff">
+          <div class="field">
+            <label for="backoffMultiplier">Násobiteľ</label>
+            <input type="number" id="backoffMultiplier" name="backoffMultiplier" min="1" max="10" step="0.1" inputmode="decimal">
+            <p class="error" data-error-for="backoffMultiplier"></p>
+          </div>
+          <div class="field">
+            <label for="backoffMaxSeconds">Najdlhší interval</label>
+            <span class="input-unit"><input type="number" id="backoffMaxSeconds" name="backoffMaxSeconds" min="1" max="3600" step="1" inputmode="numeric"><span>s</span></span>
+            <p class="error" data-error-for="backoffMaxSeconds"></p>
+          </div>
+        </div>
+
+        <label class="check">
+          <input type="checkbox" name="respectRetryAfter">
+          <span>Rešpektovať hlavičku <code>Retry-After</code> <small>(ak server povie „skús o 30 s“, počkať aspoň toľko)</small></span>
+        </label>
+      </section>
+
+      <section class="card">
+        <h2>Čo sa považuje za chybu</h2>
+
+        <div class="field">
+          <label for="statusCodes">HTTP kódy</label>
+          <input type="text" id="statusCodes" name="statusCodes" spellcheck="false" autocomplete="off">
+          <p class="hint">Oddeľ čiarkou, rozsahy cez pomlčku. Napr. <code>429, 500-504</code>.</p>
+          <p class="error" data-error-for="statusCodes"></p>
+        </div>
+
+        <label class="check">
+          <input type="checkbox" name="retryNetworkErrors">
+          <span>Výpadky spojenia <small>(server neodpovedá, odmietnuté spojenie, DNS, offline…)</small></span>
+        </label>
+
+        <label class="check">
+          <input type="checkbox" name="textDetection">
+          <span>Chybové hlášky v texte stránky <small>(keď stránka vráti 200, ale zobrazí chybu)</small></span>
+        </label>
+
+        <div class="indent" data-depends-on="textDetection">
+          <div class="field">
+            <label for="textPatterns">Hľadané texty</label>
+            <textarea id="textPatterns" name="textPatterns" rows="10" spellcheck="false"></textarea>
+            <p class="hint">Jeden na riadok, na veľkosti písmen nezáleží. Regulárny výraz zapíš ako <code>/^Error \d+/i</code>. Riadky začínajúce <code>#</code> sa ignorujú.</p>
+          </div>
+          <div class="field narrow">
+            <label for="maxTextLength">Kontrolovať len stránky s textom do</label>
+            <span class="input-unit"><input type="number" id="maxTextLength" name="maxTextLength" min="0" step="500" inputmode="numeric"><span>znakov</span></span>
+            <p class="hint">Chybové stránky bývajú krátke. Bráni to opakovaniu napr. článku, ktorý o chybe 429 len píše. 0 = bez obmedzenia.</p>
+            <p class="error" data-error-for="maxTextLength"></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Na ktorých stránkach</h2>
+
+        <fieldset class="radios">
+          <legend class="sr-only">Rozsah</legend>
+          <label class="check"><input type="radio" name="scopeMode" value="all"><span>Na všetkých stránkach</span></label>
+          <label class="check"><input type="radio" name="scopeMode" value="include"><span>Iba na doménach zo zoznamu</span></label>
+          <label class="check"><input type="radio" name="scopeMode" value="exclude"><span>Všade okrem domén zo zoznamu</span></label>
+        </fieldset>
+
+        <div class="field" data-depends-on="scopeMode">
+          <label for="domains">Domény</label>
+          <textarea id="domains" name="domains" rows="4" spellcheck="false" placeholder="example.com&#10;shop.example.org"></textarea>
+          <p class="hint">Jedna na riadok. <code>example.com</code> zahŕňa aj všetky subdomény.</p>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Upozornenia</h2>
+        <label class="check">
+          <input type="checkbox" name="showBanner">
+          <span>Zobraziť v stránke odpočet do ďalšieho pokusu</span>
+        </label>
+        <label class="check">
+          <input type="checkbox" name="notifications">
+          <span>Systémové upozornenie, keď sa stránka konečne načíta (alebo keď sa to vzdá)</span>
+        </label>
+      </section>
+
+      <div class="footer">
+        <button type="button" id="reset">Obnoviť predvolené nastavenia</button>
+      </div>
+    </form>
+  </main>
+
+  <script src="../src/settings.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>
