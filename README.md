@@ -6,7 +6,7 @@ Auto Reconnect automaticky obnovuje kartu pri vybraných chybách HTTP (napríkl
 
 Vyžaduje sa Google Chrome 116 alebo novší. Rozšírenie sa z GitHubu inštaluje ručne.
 
-1. Na stránke repozitára stiahnite **Code → Download ZIP** a archív rozbaľte.
+1. V [najnovšom vydaní](https://github.com/RealPatrik/auto-reconnect-after-error/releases/latest) stiahnite inštalačný ZIP a archív rozbaľte.
 2. V Chrome otvorte `chrome://extensions` a zapnite **Režim pre vývojárov** (Developer mode).
 3. Vyberte **Načítať rozbalené** (Load unpacked) a označte priečinok so súborom `manifest.json`.
 4. Voliteľne pripnite rozšírenie na panel pomocou ikony dielika skladačky.
@@ -72,3 +72,7 @@ Pri teste nedostupného servera najskôr otvorte `http://localhost:8431/status/5
 ## Hlásenie chýb
 
 Pri hlásení uveďte verziu Chrome a rozšírenia, kroky na zopakovanie chyby a relevantné nastavenia. Ako príklad použite verejne dostupnú stránku alebo lokálny testovací server. [GitHub Issues](https://github.com/RealPatrik/auto-reconnect-after-error/issues)
+
+## Licencia
+
+Projekt je dostupný pod licenciou [BSD Zero Clause (0BSD)](LICENSE).
