@@ -1,107 +1,74 @@
-# Auto Reconnect – rozšírenie pre Chrome
+# Auto Reconnect pre Chrome
 
-Rozšírenie pre Google Chrome (Manifest V3), ktoré **automaticky znova načíta stránku**, keď server vráti chybu
-ako **429 Too Many Requests**, 5xx (502, 503, 504…), keď zlyhá spojenie, alebo keď stránka zobrazí chybovú hlášku.
-Predvolene to skúša **každú sekundu**, kým sa stránka nenačíta.
-
-![Ikona](icons/icon128.png)
-
-## Čo vie
-
-- **HTTP chyby** – predvolene `408, 425, 429, 500, 502-504, 520-524` (vrátane Cloudflare 52x). Zoznam sa dá upraviť.
-- **Výpadky spojenia** – `ERR_CONNECTION_REFUSED`, `ERR_CONNECTION_RESET`, `ERR_TIMED_OUT`, `ERR_NAME_NOT_RESOLVED`,
-  `ERR_INTERNET_DISCONNECTED` a ďalšie. Zrušené načítanie, blokované stránky a chyby certifikátov sa neopakujú.
-- **Chybové hlášky v texte** – keď server vráti 200, ale na stránke je napr. „Too Many Requests“ alebo
-  „Rate limit exceeded“. Vlastné texty aj regulárne výrazy (`/^Error \d+/i`).
-- **Nastaviteľný interval** (od 0,25 s), maximálny počet pokusov, postupné predlžovanie intervalu
-  a voliteľné rešpektovanie hlavičky `Retry-After`.
-- **Odpočet priamo v stránke** s tlačidlami *Skúsiť hneď* a *Zastaviť*, počet pokusov na ikone rozšírenia.
-- **Upozornenie**, keď sa stránka konečne načíta – kliknutím sa prepneš na kartu.
-- **Pozastavenie pre jednu kartu** a obmedzenie na vybrané domény (alebo všetky okrem vybraných).
+Auto Reconnect automaticky obnovuje kartu pri vybraných chybách HTTP (napríklad 429, 502, 503 alebo 504) a pri výpadkoch spojenia. Rozšírenie aj dokumentácia sú v slovenčine.
 
 ## Inštalácia
 
-1. Stiahni alebo naklonuj repozitár.
-2. V Chrome otvor `chrome://extensions`.
-3. Vpravo hore zapni **Režim pre vývojárov** (Developer mode).
-4. Klikni **Načítať rozbalené** (Load unpacked) a vyber priečinok s týmto projektom (ten, kde je `manifest.json`).
-5. Pripni si ikonu rozšírenia na panel (ikona puzzle → špendlík).
+Vyžaduje sa Google Chrome 116 alebo novší. Rozšírenie sa z GitHubu inštaluje ručne.
 
-> Karty, ktoré boli otvorené ešte pred inštaláciou, raz ručne obnov – až potom v nich funguje detekcia textu a odpočet.
+1. Na stránke repozitára stiahnite **Code → Download ZIP** a archív rozbaľte.
+2. V Chrome otvorte `chrome://extensions` a zapnite **Režim pre vývojárov** (Developer mode).
+3. Vyberte **Načítať rozbalené** (Load unpacked) a označte priečinok so súborom `manifest.json`.
+4. Voliteľne pripnite rozšírenie na panel pomocou ikony dielika skladačky.
 
-Funguje aj v ďalších prehliadačoch postavených na Chromiu (Edge, Brave, Opera, Vivaldi).
+Po inštalácii raz obnovte už otvorené karty, aby na nich fungoval odpočet a voliteľná detekcia textu. Pri aktualizácii nahraďte zdrojové súbory v tom istom priečinku a na stránke `chrome://extensions` kliknite pri rozšírení na **Znova načítať**.
 
 ## Používanie
 
-Nemusíš robiť nič – keď sa na karte objaví chyba, rozšírenie ju samo začne obnovovať.
+Pri podporovanej chybe sa pri ikone rozšírenia zobrazí číslo pokusu. V ponuke pod ikonou je stav aktuálnej karty, rýchla zmena intervalu a tlačidlá **Skúsiť hneď**, **Zastaviť na tejto karte** a **Pokračovať**. Na bežných webových stránkach sa zobrazí aj banner s odpočtom. Na interných chybových stránkach Chrome je stav dostupný cez ikonu rozšírenia.
 
-- **Ikona rozšírenia** ukazuje číslo pokusu (oranžová), `II` = pozastavené, `✕` = vzdané po max. počte pokusov.
-- **Popup** (klik na ikonu): stav aktuálnej karty, *Skúsiť hneď*, *Zastaviť na tejto karte* / *Pokračovať*,
-  rýchla zmena intervalu, odkaz na všetky nastavenia.
-- **Banner v stránke** (vpravo hore): dôvod chyby, číslo pokusu a odpočet. Na chybových stránkach samotného Chrome
-  (napr. „Táto stránka nie je dostupná“) sa banner zobraziť nedá – tam stav vidno na ikone a v popupe.
+Po úspešnom načítaní alebo vyčerpaní pokusov môže rozšírenie zobraziť systémové upozornenie. Kliknutie na upozornenie otvorí príslušnú kartu.
 
 ## Nastavenia
 
-| Nastavenie | Predvolené | Popis |
+| Nastavenie | Predvolené | Správanie |
 |---|---|---|
-| Interval opakovania | 1 s | Čakanie pred ďalším pokusom (min. 0,25 s). |
-| Maximálny počet pokusov | 0 | 0 = donekonečna. |
-| Postupne predlžovať interval | vyp. | Každý pokus čaká `interval × násobiteľ^n`, najviac „najdlhší interval“. |
-| Rešpektovať `Retry-After` | vyp. | Ak server pošle `Retry-After`, počká aspoň toľko. |
-| HTTP kódy | `408, 425, 429, 500, 502-504, 520-524` | Čiarky, rozsahy cez pomlčku. |
-| Výpadky spojenia | zap. | Sieťové chyby (`net::ERR_…`). |
-| Chybové hlášky v texte | zap. | Hľadané texty, jeden na riadok. |
-| Kontrolovať len stránky s textom do | 5000 znakov | Dlhé stránky (články, dokumentácia) sa nekontrolujú, aby sa zbytočne neobnovovali. |
-| Na ktorých stránkach | všade | Všade / iba vybrané domény / všade okrem vybraných. |
-| Odpočet v stránke | zap. | Banner s odpočtom. |
-| Systémové upozornenie | zap. | Keď sa stránka načíta alebo keď sa rozšírenie vzdá. |
+| Interval opakovania | 10 s | Počiatočný interval pred ďalším pokusom. |
+| Maximálny počet pokusov | 5 | Počet opätovných načítaní. Hodnota 0 povoľuje opakovanie bez limitu. |
+| Postupne predlžovať interval | Zapnuté | Interval sa po každom pokuse násobí hodnotou 1,5, predvolene až do 60 s. |
+| Rešpektovať `Retry-After` | Zapnuté | Pri automatickom pokuse sa zohľadní dlhšie čakanie určené serverom, najviac 1 hodina. |
+| HTTP kódy | `408, 425, 429, 500, 502-504, 520-524` | Podporuje jednotlivé kódy a rozsahy. Sleduje sa odpoveď hlavnej stránky. |
+| Výpadky spojenia | Zapnuté | Zahŕňa napríklad nedostupný server, chybu DNS alebo výpadok internetu. |
+| Chybové hlášky v texte | Vypnuté | Po zapnutí hľadá frázy alebo regulárne výrazy aj na stránkach s HTTP 200. |
+| Limit dĺžky kontrolovaného textu | 5 000 znakov | Znižuje riziko zhody na bežnej stránke, ktorá chybovú hlášku len cituje. |
+| Domény | Všetky weby | Voliteľne možno zadať zoznam povolených alebo vylúčených domén. |
+| Odpočet a systémové upozornenia | Zapnuté | Obe možnosti sa dajú vypnúť samostatne. |
 
-Nastavenia sa ukladajú cez `chrome.storage.sync`, takže sa synchronizujú medzi zariadeniami s rovnakým účtom Chrome.
+HTTP 429 signalizuje príliš veľa požiadaviek. Tlačidlo **Skúsiť hneď** preskočí odpočet, preto pri 429 nechajte uplynúť automaticky nastavený interval. Pri zapnutej detekcii textu môže rozšírenie obnoviť aj krátku funkčnú stránku, ktorá obsahuje zhodnú frázu. Rozsah detekcie možno zúžiť cez zoznam domén alebo presnejší vzor.
 
-## Testovanie
+## Oprávnenia a súkromie
 
-Priložený je jednoduchý testovací server v PowerShelli (bez ďalších závislostí), ktorý simuluje chyby:
+- Rozšírenie žiada prístup ku stránkam HTTP a HTTPS. Používa ho na sledovanie chýb pri načítaní, zobrazenie odpočtu a voliteľnú kontrolu textu stránky. Zoznam domén určuje, kde sa majú chyby spracúvať. Oprávnenia udelené v Chrome určuje prehliadač.
+- Adresu karty a stav pokusov uchováva rozšírenie počas relácie prehliadača. Text stránky vyhodnocuje priamo v prehliadači. Rozšírenie nemá vlastný server ani analytiku. Históriu prehliadania a obsah stránok neodosiela na externý server.
+- Nastavenia vrátane zoznamu domén a vlastných textových vzorov sa ukladajú cez `chrome.storage.sync`. Pri zapnutej synchronizácii v Chrome sa môžu preniesť medzi zariadeniami cez účet Google.
+
+## Lokálne testovanie
+
+Testovací server simuluje chyby na počítači, na ktorom beží. Spustenie z koreňového priečinka repozitára v PowerShelli 7:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File test/test-server.ps1
+pwsh -NoProfile -File ./test/test-server.ps1
 ```
 
-Potom otvor <http://localhost:8429/> a vyber scenár:
+Vo Windows PowerShelli možno použiť príkaz `powershell.exe -NoProfile -File .\test\test-server.ps1`. Scenáre sú dostupné na <http://localhost:8429/>.
 
-| Adresa | Čo robí |
+| Adresa | Očakávané správanie |
 |---|---|
-| `/status/429?fails=5` | 5× vráti 429, potom normálnu stránku |
-| `/status/503?fails=3` | 3× vráti 503 |
-| `/empty/429?fails=3` | 429 s prázdnym telom (Chrome ukáže vlastnú chybovú stránku) |
-| `/text?fails=4` | vráti 200, ale stránka hlási „Too Many Requests“ |
-| `/status/404?fails=3` | 404 – nesmie sa opakovať |
-| `/reset` | vynuluje počítadlá |
+| `/status/429?fails=5` | Päť odpovedí HTTP 429 a potom úspešné načítanie. |
+| `/status/503?fails=3` | Tri odpovede HTTP 503 a potom úspešné načítanie. |
+| `/empty/429?fails=3` | HTTP 429 bez tela odpovede. Na internej chybovej stránke Chrome sa stav zobrazuje v ponuke rozšírenia. |
+| `/text?fails=4` | HTTP 200 s chybovou hláškou. Opakovanie sa spustí po zapnutí detekcie textu. |
+| `/status/404?fails=3` | HTTP 404. Predvolené nastavenia kartu neobnovia. |
+| `/reset` | Vynulovanie počítadiel servera. |
 
-Výpadok spojenia otestuješ tak, že otvoríš napr. `http://localhost:8431/` (nič tam nebeží) a po chvíli spustíš
-druhý server s `-Port 8431` – stránka sa sama načíta.
+Pri teste nedostupného servera najskôr otvorte `http://localhost:8431/status/503?fails=0` a potom spustite testovací server s parametrom `-Port 8431`. Karta sa načíta pri nasledujúcom pokuse, ak ešte nebol vyčerpaný limit.
 
-## Ako to funguje
+## Ako rozšírenie funguje
 
-- `src/background.js` (service worker) sleduje odpovede hlavného rámca cez `chrome.webRequest.onHeadersReceived`
-  (HTTP kód + `Retry-After`) a sieťové chyby cez `chrome.webNavigation.onErrorOccurred`. Pri chybe naplánuje
-  `chrome.tabs.reload(…, { bypassCache: true })`. Stav kariet je v `chrome.storage.session`, takže prežije
-  uspanie service workera; pri dlhých intervaloch ho zobudí `chrome.alarms`.
-- `src/content.js` beží v stránke: hľadá chybové texty (po načítaní a ešte raz o 2 s neskôr) a kreslí banner
-  s odpočtom v Shadow DOM, aby ho neovplyvnili štýly stránky.
-- `popup/` a `options/` – rozhranie; spoločné predvolené hodnoty a pomocné funkcie sú v `src/settings.js`.
+- [Service worker](src/background.js) sleduje HTTP odpovede hlavného rámca a chyby navigácie. Pri zistenej chybe naplánuje obnovenie karty.
+- [Skript stránky](src/content.js) vykresľuje odpočet a pri zapnutej detekcii kontroluje text po načítaní a znova o dve sekundy.
+- [Spoločné nastavenia](src/settings.js) používajú service worker, [ponuka rozšírenia](popup/) aj [stránka nastavení](options/).
 
-```
-manifest.json
-src/        background.js, content.js, settings.js
-popup/      popup.html, popup.css, popup.js
-options/    options.html, options.css, options.js
-icons/      ikony 16–128 px (generuje tools/generate-icons.ps1)
-test/       test-server.ps1
-```
+## Hlásenie chýb
 
-## Upozornenie
-
-Pri chybe 429 ťa server obmedzuje, pretože posielaš priveľa požiadaviek. Opakovanie každú sekundu môže obmedzenie
-predĺžiť alebo viesť k dočasnému zablokovaniu. Ak sa to deje, zapni *Rešpektovať Retry-After* alebo *Postupne
-predlžovať interval*, a dodržiavaj podmienky používania stránok, na ktoré sa pripájaš.
+Pri hlásení uveďte verziu Chrome a rozšírenia, kroky na zopakovanie chyby a relevantné nastavenia. Ako príklad použite verejne dostupnú stránku alebo lokálny testovací server. [GitHub Issues](https://github.com/RealPatrik/auto-reconnect-after-error/issues)

@@ -140,7 +140,7 @@ async function scheduleRetry(tabId, url, reason, retryAfterSeconds = null) {
       state.gaveUp = true;
       notify(
         `fail:${tabId}`,
-        'Auto Reconnect to vzdal',
+        'Opakovanie ukončené',
         `${hostOf(url)} – ${reason}, chyba trvá aj po ${state.attempts} ${pluralAttempts(state.attempts)}.`
       );
     }
@@ -276,7 +276,7 @@ function updateBadge(tabId) {
   } else if (state?.gaveUp) {
     text = '✕';
     color = BADGE_FAILED;
-    title += ` – vzdané po ${state.attempts} ${pluralAttempts(state.attempts)} (${state.reason})`;
+    title += ` – opakovanie ukončené po ${state.attempts} ${pluralAttempts(state.attempts)} (${state.reason})`;
   } else if (state?.dueAt || state?.attempts > 0) {
     text = String(state.attempts + (state.dueAt ? 1 : 0));
     title += ` – pokus ${text} (${state.reason})`;

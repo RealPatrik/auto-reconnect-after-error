@@ -1,6 +1,6 @@
 ﻿# Jednoduchý testovací server, ktorý simuluje chyby (429, 503, text chyby…).
-# Spustenie: powershell -ExecutionPolicy Bypass -File test/test-server.ps1 [-Port 8429]
-# Potom otvor v Chrome http://localhost:8429/ a vyber scenár.
+# Spustenie: pwsh -NoProfile -File ./test/test-server.ps1 [-Port 8429]
+# Scenáre sú dostupné na http://localhost:8429/.
 param(
     [int]$Port = 8429,
     [string]$LogFile = ''
@@ -43,12 +43,12 @@ function Page([string]$title, [string]$body) {
 
 $index = Page 'Auto Reconnect – test' @"
 <h1>Auto Reconnect – testovacie scenáre</h1>
-<p>Každý odkaz vráti chybu prvých <i>N</i> krát a potom normálnu stránku.</p>
+<p>Vyberte scenár testu. Pri dočasných chybách server po sérii zlyhaní vráti funkčnú stránku.</p>
 <ul>
-  <li><a href="/status/429?fails=5">HTTP 429 Too Many Requests (5×)</a></li>
-  <li><a href="/status/503?fails=3">HTTP 503 Service Unavailable (3×)</a></li>
+  <li><a href="/status/429?fails=5">HTTP 429 (5×)</a></li>
+  <li><a href="/status/503?fails=3">HTTP 503 (3×)</a></li>
   <li><a href="/empty/429?fails=3">HTTP 429 s prázdnym telom – Chrome ukáže vlastnú chybovú stránku (3×)</a></li>
-  <li><a href="/text?fails=4">HTTP 200, ale stránka hlási „Too Many Requests“ (4×)</a></li>
+  <li><a href="/text?fails=4">HTTP 200 s chybovou hláškou v texte (4×)</a></li>
   <li><a href="/status/404?fails=3">HTTP 404 – nemá sa opakovať</a></li>
 </ul>
 <p><a href="/reset">Vynulovať počítadlá</a></p>

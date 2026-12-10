@@ -3,15 +3,15 @@
 
 const DEFAULT_SETTINGS = {
   enabled: true,
-  intervalSeconds: 1,
-  maxAttempts: 0, // 0 = bez obmedzenia
-  backoff: false,
+  intervalSeconds: 10,
+  maxAttempts: 5, // 0 = bez obmedzenia
+  backoff: true,
   backoffMultiplier: 1.5,
   backoffMaxSeconds: 60,
-  respectRetryAfter: false,
+  respectRetryAfter: true,
   statusCodes: '408, 425, 429, 500, 502-504, 520-524',
   retryNetworkErrors: true,
-  textDetection: true,
+  textDetection: false,
   textPatterns: [
     'Too Many Requests',
     'Rate limit exceeded',

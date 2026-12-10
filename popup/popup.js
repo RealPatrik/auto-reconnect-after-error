@@ -54,7 +54,7 @@ function render() {
   const s = summary;
 
   if (!settings.enabled) {
-    setStatus('idle', 'Rozšírenie je vypnuté', 'Stránky sa pri chybe nebudú samé načítavať.');
+    setStatus('idle', 'Rozšírenie je vypnuté', 'Automatické opakovanie je vypnuté.');
     return showButtons({});
   }
   if (!s || !s.url || !/^https?:/.test(s.url)) {
@@ -70,7 +70,7 @@ function render() {
     return showButtons({});
   }
   if (s.gaveUp) {
-    setStatus('fail', `Vzdané po ${s.attempts} ${s.attempts === 1 ? 'pokuse' : 'pokusoch'}`, s.reason ?? '');
+    setStatus('fail', `Opakovanie ukončené po ${s.attempts} ${s.attempts === 1 ? 'pokuse' : 'pokusoch'}`, s.reason ?? '');
     return showButtons({ retryNow: true, pause: true });
   }
   if (s.dueAt) {
@@ -83,7 +83,7 @@ function render() {
     setStatus('warn', 'Načítavam znova…', `${s.reason} · ${attemptText(s.attempts)}`);
     return showButtons({ pause: true });
   }
-  setStatus('ok', 'Stránka sa sleduje', 'Pri chybe sa sama znova načíta.');
+  setStatus('ok', 'Stránka sa sleduje', 'Pri podporovanej chybe sa obnoví automaticky.');
   showButtons({ pause: true });
 }
 
@@ -108,7 +108,7 @@ $('interval').addEventListener('change', async (event) => {
   const value = Number(input.value);
   const valid = Number.isFinite(value) && value >= MIN_INTERVAL_SECONDS && value <= MAX_INTERVAL_SECONDS;
   input.setAttribute('aria-invalid', String(!valid));
-  input.title = valid ? '' : `Zadaj číslo od ${MIN_INTERVAL_SECONDS} do ${MAX_INTERVAL_SECONDS}.`;
+  input.title = valid ? '' : `Zadajte číslo od ${MIN_INTERVAL_SECONDS} do ${MAX_INTERVAL_SECONDS}.`;
   if (!valid) return;
   settings.intervalSeconds = value;
   await saveSettings({ intervalSeconds: value });

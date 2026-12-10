@@ -3,7 +3,7 @@
   "name": "Auto Reconnect – opätovné načítanie pri chybe",
   "short_name": "Auto Reconnect",
   "version": "1.0.0",
-  "description": "Automaticky znovu načíta stránku pri chybe 429 (Too Many Requests), 5xx alebo výpadku spojenia – napríklad každú sekundu.",
+  "description": "Automaticky obnovuje karty pri vybraných chybách HTTP a výpadkoch spojenia.",
   "minimum_chrome_version": "116",
   "icons": {
     "16": "icons/icon16.png",

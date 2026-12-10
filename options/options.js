@@ -6,8 +6,8 @@ let saveStateTimer = null;
 // Validácia vracia { value } alebo { error }.
 function numberIn(raw, min, max, { integer = false } = {}) {
   const value = Number(raw);
-  if (raw === '' || !Number.isFinite(value)) return { error: 'Zadaj číslo.' };
-  if (integer && !Number.isInteger(value)) return { error: 'Zadaj celé číslo.' };
+  if (raw === '' || !Number.isFinite(value)) return { error: 'Zadajte číslo.' };
+  if (integer && !Number.isInteger(value)) return { error: 'Zadajte celé číslo.' };
   if (value < min || value > max) {
     return { error: `Povolený rozsah je ${min.toLocaleString('sk-SK')} – ${max.toLocaleString('sk-SK')}.` };
   }
@@ -22,7 +22,7 @@ const validators = {
   maxTextLength: (raw) => numberIn(raw, 0, 10_000_000, { integer: true }),
   statusCodes: (raw) => {
     try {
-      if (!parseStatusCodes(raw).length) return { error: 'Zadaj aspoň jeden kód.' };
+      if (!parseStatusCodes(raw).length) return { error: 'Zadajte aspoň jeden kód.' };
       return { value: raw.trim() };
     } catch (err) {
       return { error: err.message };
